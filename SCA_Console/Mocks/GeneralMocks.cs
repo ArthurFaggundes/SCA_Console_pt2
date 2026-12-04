@@ -1,6 +1,6 @@
 ﻿using SCA_Console.Models;
 
-namespace SCA_Console.Mocks // ᓚᘏᗢ Só pra ajduar na correção
+namespace SCA_Console.Mocks //! ᓚᘏᗢ Só pra ajudar a corrigir
 {
     public static class GeneralMocks
     {

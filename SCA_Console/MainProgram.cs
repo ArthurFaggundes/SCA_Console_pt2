@@ -22,7 +22,8 @@ namespace SCA_Console
         {
             ScaDBContext scaDBContext = new();
 
-            MockInit.CriarMocks(scaDBContext); //! CRIEI ESSES MOCKS PARA FICAR MAIS FÁCIL DE CORRIGIR
+            //! CRIEI ESSES MOCKS PARA FICAR MAIS FÁCIL DE TESTAR
+            MockInit.CriarMocks(scaDBContext);
 
             // Camada que se comunica com o banco
             AlunoRepository alunoRepository = new(scaDBContext);

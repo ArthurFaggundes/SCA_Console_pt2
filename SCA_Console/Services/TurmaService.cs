@@ -43,8 +43,6 @@ namespace SCA_Console.Services
                 throw new ArgumentException("\n[Erro] turma deve conter um local válido.");
             }
 
-            turma.Abrir(); //? VERIFICAR SE É ISSO MESMO QUE TEM QUE COLOCAR
-
             _turmaRepository.CriarTurma(turma);
         }
 
@@ -145,7 +143,7 @@ namespace SCA_Console.Services
             }
             if (professor.Excluido == true)
             {
-                throw new ArgumentException("[Erro] O professor não pode estar excluído.");
+                throw new ArgumentException("\n[Erro] O professor não pode estar excluído.");
             }
 
             professor.turmas.Add(turma);
@@ -164,19 +162,19 @@ namespace SCA_Console.Services
 
             if (disciplina == null)
             {
-                throw new KeyNotFoundException("[Erro] Disciplina não encontrada.");
+                throw new KeyNotFoundException("\n[Erro] Disciplina não encontrada.");
             }
             if (turma == null)
             {
-                throw new KeyNotFoundException("[Erro] Turma não encontrada.");
+                throw new KeyNotFoundException("\n[Erro] Turma não encontrada.");
             }
             if (turma.disciplina != null)
             {
-                throw new ArgumentException("[Erro] Disciplina já atribuida a essa turma.");
+                throw new ArgumentException("\n[Erro] Disciplina já atribuida a essa turma.");
             }
             if (turma.Excluida == true)
             {
-                throw new ArgumentException("[Erro] A turma não pode estar excluída.");
+                throw new ArgumentException("\n[Erro] A turma não pode estar excluída.");
             }
 
             turma.disciplina = disciplina;
@@ -195,27 +193,27 @@ namespace SCA_Console.Services
 
             if (turma == null)
             {
-                throw new KeyNotFoundException("[Erro] Turma não encontrada.");
+                throw new KeyNotFoundException("\n[Erro] Turma não encontrada.");
             }
             if (turma.aberta)
             {
-                throw new ArgumentException("[Erro] Turma já está aberta.");
+                throw new ArgumentException("\n[Erro] Turma já está aberta.");
             }
             if (turma.alunos.Count < 2)
             {
-                throw new ArgumentException("[Erro] Turma deve ter no mínimo dois alunos.");
+                throw new ArgumentException("\n[Erro] Turma deve ter no mínimo dois alunos.");
             }
             if (turma.professor == null)
             {
-                throw new ArgumentException("[Erro] Turma deve ter um professor atribuído.");
+                throw new ArgumentException("\n[Erro] Turma deve ter um professor atribuído.");
             }
             if (turma.disciplina == null)
             {
-                throw new ArgumentException("[Erro] Turma deve ter uma disciplina atribuída.");
+                throw new ArgumentException("\n[Erro] Turma deve ter uma disciplina atribuída.");
             }
             if (turma.Excluida == true)
             {
-                throw new ArgumentException("[Erro] Não é possível abrir uma turma excluída.");
+                throw new ArgumentException("\n[Erro] Não é possível abrir uma turma excluída.");
             }
 
             turma.Abrir();
@@ -231,7 +229,7 @@ namespace SCA_Console.Services
 
             if (turma == null)
             {
-                throw new KeyNotFoundException("[Erro] Turma não encontrada.");
+                throw new KeyNotFoundException("\n[Erro] Turma não encontrada.");
             }
 
             turma.Fechar();
@@ -247,7 +245,7 @@ namespace SCA_Console.Services
 
             if (turma == null || turma.Excluida == true)
             {
-                throw new KeyNotFoundException("[Erro] Turma não foi encontrada.");
+                throw new KeyNotFoundException("\n[Erro] Turma não foi encontrada.");
             }
 
             return turma.alunos;

@@ -115,17 +115,18 @@ namespace SCA_Console.UI
             {
                 string isExcluded = t.Excluida ? "Excluída" : "Não Excluída";
 
-                Console.WriteLine($"Turma >> {t}");
+                Console.WriteLine("Turma" + t);
 
                 if (t.professor != null)
                 {
-                    Console.WriteLine($"Professor >> {t.professor}");
+                    Console.WriteLine("Professor" + t.professor);
                 }
                 if (t.disciplina != null)
                 {
-                    Console.WriteLine($"Disciplina >> {t.disciplina}");
+                    Console.WriteLine("Disciplina" + t.disciplina);
                 }
-                Console.WriteLine("______________________________");
+                Console.WriteLine("------------------------------");
+
             }
         }
 
@@ -220,7 +221,7 @@ namespace SCA_Console.UI
                 foreach (Aluno a in alunos)
                 {
                     Console.WriteLine($"- {a}");
-                    Console.WriteLine($"______________________");
+                    Console.WriteLine($"----------------------");
                 }
             }
             catch (Exception ex)

@@ -82,7 +82,7 @@ namespace SCA_Console.UI
             {
                 Console.WriteLine($"- {a}");
             }
-            Console.WriteLine("_______________________");
+            Console.WriteLine("-----------------------");
         }
 
         //////////////////////////////////////////////////////////////////////////////////////
@@ -102,7 +102,7 @@ namespace SCA_Console.UI
                 {
                     Console.WriteLine($"{t}");
                 }
-                Console.WriteLine("______________________________");
+                Console.WriteLine("------------------------------");
             }
             catch (ArgumentException ex)
             {

@@ -5,11 +5,6 @@ namespace SCA_Console.Data
 {
     public class ScaDBContext : DbContext
     {
-        //public ScaDBContext() { }
-        //public ScaDBContext(DbContextOptions<ScaDBContext> options) : base(options) { }
-
-        /////////////////////////////////////////////////////
-
         public virtual DbSet<Aluno> Alunos { get; set; }
         public virtual DbSet<Disciplina> Disciplinas { get; set; }
         public virtual DbSet<Professor> Professores { get; set; }
@@ -17,17 +12,11 @@ namespace SCA_Console.Data
 
         /////////////////////////////////////////////////////
 
-        //protected override void OnModelCreating(ModelBuilder modelBuilder)
-        //{
-        //    base.OnModelCreating(modelBuilder);
-        //    modelBuilder.ApplyConfigurationsFromAssembly(typeof(ScaDBContext).Assembly);
-        //}
-
         protected override void OnConfiguring(DbContextOptionsBuilder options)
         {
+            // Fica salvo no localdb do usuário, então não precisa de senha
             options.UseSqlServer(
                 "Server=(localdb)\\mssqllocaldb;Database=sca_infnet;Trusted_Connection=True;MultipleActiveResultSets=true"
-                //sqlOptions => sqlOptions.EnableRetryOnFailure()
             );
         }
     }

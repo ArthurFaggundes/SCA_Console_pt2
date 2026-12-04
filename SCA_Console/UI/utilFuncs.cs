@@ -15,7 +15,12 @@
             }
             catch (FormatException)
             {
-                Console.WriteLine("Formato inválido. Por favor, insira um número inteiro.");
+                Console.Write("Formato inválido. Insira um número válido: ");
+                return EntrarId();
+            }
+            catch (OverflowException)
+            {
+                Console.Write("Número muito grande. Insira um número válido: ");
                 return EntrarId();
             }
         }
@@ -27,9 +32,10 @@
         {
             string nome = Console.ReadLine()!;
 
-            if (string.IsNullOrWhiteSpace(nome) || nome.Length < 2)
+            if (string.IsNullOrWhiteSpace(nome) || nome.Length < 2 ||
+                double.TryParse(nome, out _)    || nome.Length > 100 )
             {
-                Console.WriteLine("Nome inválido. Por favor, insira um nome válido.");
+                Console.Write("Nome inválido. Insira um nome válido: ");
                 return EntrarNome();
             }
             return nome;

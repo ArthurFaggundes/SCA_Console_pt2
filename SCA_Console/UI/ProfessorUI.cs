@@ -63,7 +63,7 @@ namespace SCA_Console.UI
             {
                 Console.WriteLine($"- {p}");
             }
-            Console.WriteLine("____________________________");
+            Console.WriteLine("----------------------------");
         }
 
         //////////////////////////////////////////////////////////////////////////////////////
@@ -78,12 +78,12 @@ namespace SCA_Console.UI
 
                 List<Turma> turmas = _professorService.MostrarTurmasDoProfessor(id);
 
-                Console.WriteLine($"Turmas designadas ({turmas.Count}):");
+                Console.WriteLine($"Turmas designadas ({turmas.Count}):\n");
                 foreach (Turma t in turmas)
                 {
                     Console.WriteLine($"- {t}");
                 }
-                Console.WriteLine("__________________________________");
+                Console.WriteLine("----------------------------------");
             }
             catch (ArgumentException ex)
             {

@@ -7,11 +7,12 @@ namespace SCA_Console
     {
         public static void CriarMocks(ScaDBContext context)
         {
-            //! SÓ FUNCIONA SE NÃO TIVER NADA NO BANCO
-            if (context.Alunos.Any() || 
-                context.Disciplinas.Any() || 
-                context.Professores.Any() || 
-                context.Turmas.Any()) 
+            //! Rodar "Update-Database" no PM depois de criar as migrations,
+            //! aí sim rodar o código abaixo para popular o banco com os mocks
+            
+            /*
+            if (context.Disciplinas.Any() || context.Alunos.Any() || 
+                context.Professores.Any() || context.Turmas.Any() ) 
             { return; }
 
             context.Alunos.AddRange(GeneralMocks.GerarAlunos());
@@ -20,6 +21,7 @@ namespace SCA_Console
             context.Turmas.AddRange(GeneralMocks.GerarTurmas());
 
             context.SaveChanges();
+            */
         }
     }
 }
