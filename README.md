@@ -1,6 +1,6 @@
 ## Passos para inicialização (LER ANTES DE UTILIZAR)
 
-1. Rodar o comando par criação do Container (caso ainda não exista no seu Docker)
+1. Rodar o comando para a criação do Container (caso ainda não exista no seu Docker)
 ``docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=xxxxxxxxxxx" -p 1433:1433 --name bd_infnet -d mcr.microsoft.com/mssql/server:2022-latest``
 2. Criar a primeira Migration
 ``Add-Migration SeedInitialData``
