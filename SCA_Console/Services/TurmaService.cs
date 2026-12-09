@@ -101,6 +101,10 @@ namespace SCA_Console.Services
             {
                 throw new ArgumentException("\n[Erro] Aluno já está matriculado nesta turma.");
             }
+            if (turma.alunos.Count > 5)
+            {
+                throw new ArgumentException("\n[Erro] Não é permitido matricular mais de 5 alunos em uma turma.");
+            }
             if (turma.Excluida == true)
             {
                 throw new ArgumentException("\n[Erro] A turma não pode estar excluída.");
